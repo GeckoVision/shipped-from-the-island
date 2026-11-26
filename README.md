@@ -15,6 +15,8 @@ Built by [Gecko](https://geckovision.tech) for IslandHack V5 (build area: Paymen
 | `data/editions.json` | V4 and V5 totals and the V4 to V5 comeback, counts only. |
 | `data/attendance-raw.json` | Snapshot of Gecko's daily attendance dataset (aggregates; small cells withheld). |
 | `scripts/build_data.py` | Builds `data/site.json` from the three inputs. Standard library only. |
+| `after-demo-day/` | Second page, [after Demo Day](https://geckovision.github.io/shipped-from-the-island/after-demo-day/): what 18 v5 teams showed in public since 12 Nov (X, code, website), on-chain as one aggregate, and how Gecko built the dataset. Reads `after-demo-day/data/site.json`. |
+| `scripts/build_after_demo_day.py` | Builds `after-demo-day/data/site.json` from the team reads, given as a folder on the command line; the reads themselves are not in this repository. Standard library only. |
 
 ## How the numbers are made
 

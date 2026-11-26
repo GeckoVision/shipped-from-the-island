@@ -1,0 +1,408 @@
+{
+ "built_at": "2026-11-26T20:13:18Z",
+ "read": "26 Nov 2026",
+ "since": "2026-11-12",
+ "teams": 18,
+ "figures": {
+  "x_seen": 14,
+  "code_seen": 6,
+  "website_read": 16,
+  "code_links": 10
+ },
+ "onchain": {
+  "teams_read": 16,
+  "teams_with_tx": 7,
+  "teams_without_tx": 9,
+  "share_with_tx_pct": 45,
+  "window": "12 to 25 Nov 2026",
+  "src": "wallets listed for each team in the event's project records; Solana stablecoin activity read through Helius to 25 Nov 2026, Gecko dataset islanddao-after-event-2"
+ },
+ "dataset": {
+  "name": "v5-monday-note",
+  "version": 1,
+  "subjects": 18,
+  "filled": 127,
+  "no_data": 17,
+  "written": "2026-11-26"
+ },
+ "rows": [
+  {
+   "team": "brot markets",
+   "domain": "brot.markets",
+   "x_handle": "brotmarkets",
+   "logo": "brot.markets.png",
+   "x": {
+    "seen": true,
+    "text": "at least 2 own posts since 12 Nov, last 14 Nov",
+    "src": "@brotmarkets, own posts, Scrape Creators and Elfa, read 26 Nov 2026"
+   },
+   "code": {
+    "seen": false,
+    "text": "not seen: link private or moved",
+    "src": "GitHub public API, read 26 Nov 2026"
+   },
+   "website": {
+    "seen": false,
+    "text": "not seen: the reader returned no text for this page",
+    "src": "landing page reader, read 26 Nov 2026"
+   }
+  },
+  {
+   "team": "byte",
+   "domain": "app.bytearena.fun",
+   "x_handle": "bytearenafun",
+   "logo": "",
+   "x": {
+    "seen": true,
+    "text": "at least 4 own posts since 12 Nov, last 24 Nov",
+    "src": "@bytearenafun, own posts, Scrape Creators and Elfa, read 26 Nov 2026"
+   },
+   "code": {
+    "seen": false,
+    "text": "not seen: link private or moved",
+    "src": "GitHub public API, read 26 Nov 2026"
+   },
+   "website": {
+    "seen": true,
+    "text": "landing page read 26 Nov",
+    "src": "landing page reader, read 26 Nov 2026"
+   }
+  },
+  {
+   "team": "Chainless",
+   "domain": "chainless.finance",
+   "x_handle": "chainlesscripto",
+   "logo": "chainless.finance.png",
+   "x": {
+    "seen": false,
+    "text": "not seen: one source returned top posts, not the latest",
+    "src": "@chainlesscripto, own posts, Scrape Creators and Elfa, read 26 Nov 2026"
+   },
+   "code": {
+    "seen": false,
+    "text": "not seen: no code link published",
+    "src": "the event's project list"
+   },
+   "website": {
+    "seen": true,
+    "text": "landing page read 26 Nov",
+    "src": "landing page reader, read 26 Nov 2026"
+   }
+  },
+  {
+   "team": "Changuito",
+   "domain": "changuito.me",
+   "x_handle": "appchanguito",
+   "logo": "",
+   "x": {
+    "seen": true,
+    "text": "at least 1 own post since 12 Nov, last 12 Nov",
+    "src": "@appchanguito, own posts, Scrape Creators and Elfa, read 26 Nov 2026"
+   },
+   "code": {
+    "seen": true,
+    "text": "4 commits since 12 Nov, last push 24 Nov",
+    "src": "GitHub public API, 1 repo, main branch, read 26 Nov 2026"
+   },
+   "website": {
+    "seen": true,
+    "text": "landing page read 26 Nov",
+    "src": "landing page reader, read 26 Nov 2026"
+   }
+  },
+  {
+   "team": "Conta",
+   "domain": "conta.vc",
+   "x_handle": "contavcbr",
+   "logo": "conta.vc.png",
+   "x": {
+    "seen": true,
+    "text": "at least 12 own posts since 12 Nov, last 24 Nov",
+    "src": "@contavcbr, own posts, Scrape Creators and Elfa, read 26 Nov 2026"
+   },
+   "code": {
+    "seen": false,
+    "text": "not seen: no code link published",
+    "src": "the event's project list"
+   },
+   "website": {
+    "seen": true,
+    "text": "landing page read 26 Nov",
+    "src": "landing page reader, read 26 Nov 2026"
+   }
+  },
+  {
+   "team": "Dena pay",
+   "domain": "dena-pay.com",
+   "x_handle": "denapay_",
+   "logo": "",
+   "x": {
+    "seen": false,
+    "text": "not seen since 12 Nov: neither source returned an own post; last own post seen 6 Oct",
+    "src": "@denapay_, own posts, Scrape Creators and Elfa, read 26 Nov 2026"
+   },
+   "code": {
+    "seen": false,
+    "text": "not seen: no code link published",
+    "src": "the event's project list"
+   },
+   "website": {
+    "seen": true,
+    "text": "landing page read 26 Nov",
+    "src": "landing page reader, read 26 Nov 2026"
+   }
+  },
+  {
+   "team": "EmpowerFI",
+   "domain": "empowerfi.io",
+   "x_handle": "empower_fi",
+   "logo": "",
+   "x": {
+    "seen": true,
+    "text": "at least 5 own posts since 12 Nov, last 23 Nov",
+    "src": "@empower_fi, own posts, Scrape Creators and Elfa, read 26 Nov 2026"
+   },
+   "code": {
+    "seen": true,
+    "text": "62 commits since 12 Nov, last push 25 Nov",
+    "src": "GitHub public API, 1 repo, main branch, read 26 Nov 2026"
+   },
+   "website": {
+    "seen": true,
+    "text": "landing page read 26 Nov",
+    "src": "landing page reader, read 26 Nov 2026"
+   }
+  },
+  {
+   "team": "Envio",
+   "domain": "envio.dev",
+   "x_handle": "envio_indexer",
+   "logo": "envio.dev.png",
+   "x": {
+    "seen": true,
+    "text": "at least 4 own posts since 12 Nov",
+    "src": "@envio_indexer, own posts, Scrape Creators and Elfa, read 26 Nov 2026"
+   },
+   "code": {
+    "seen": true,
+    "text": "at least 263 commits since 12 Nov, last push 26 Nov",
+    "src": "GitHub public API, 10 of 16 active repos, main branch, read 26 Nov 2026"
+   },
+   "website": {
+    "seen": true,
+    "text": "landing page read 26 Nov",
+    "src": "landing page reader, read 26 Nov 2026"
+   }
+  },
+  {
+   "team": "Fidus",
+   "domain": "fidus.finance",
+   "x_handle": "fidusfinance",
+   "logo": "",
+   "x": {
+    "seen": false,
+    "text": "not seen since 12 Nov: neither source returned an own post; last own post seen 24 Dec 2025",
+    "src": "@fidusfinance, own posts, Scrape Creators and Elfa, read 26 Nov 2026"
+   },
+   "code": {
+    "seen": false,
+    "text": "not seen: link private or moved",
+    "src": "GitHub public API, read 26 Nov 2026"
+   },
+   "website": {
+    "seen": true,
+    "text": "landing page read 26 Nov",
+    "src": "landing page reader, read 26 Nov 2026"
+   }
+  },
+  {
+   "team": "Founder Café - Solana Pay Gateway for IoT",
+   "domain": "founderhaus.club",
+   "x_handle": "Founder_Haus",
+   "logo": "founderhaus.club.png",
+   "x": {
+    "seen": true,
+    "text": "at least 4 own posts since 12 Nov, last 19 Nov",
+    "src": "@Founder_Haus, own posts, Scrape Creators and Elfa, read 26 Nov 2026"
+   },
+   "code": {
+    "seen": false,
+    "text": "not seen: no code link published",
+    "src": "the event's project list"
+   },
+   "website": {
+    "seen": true,
+    "text": "landing page read 26 Nov",
+    "src": "landing page reader, read 26 Nov 2026"
+   }
+  },
+  {
+   "team": "Kiosk",
+   "domain": "kiosk.money",
+   "x_handle": "kiosk_ramps",
+   "logo": "",
+   "x": {
+    "seen": true,
+    "text": "at least 1 own post since 12 Nov, last 18 Nov",
+    "src": "@kiosk_ramps, own posts, Scrape Creators and Elfa, read 26 Nov 2026"
+   },
+   "code": {
+    "seen": false,
+    "text": "not seen: no code link published",
+    "src": "the event's project list"
+   },
+   "website": {
+    "seen": true,
+    "text": "landing page read 26 Nov",
+    "src": "landing page reader, read 26 Nov 2026"
+   }
+  },
+  {
+   "team": "MUTAV",
+   "domain": "mutav.finance",
+   "x_handle": "mutavfinance",
+   "logo": "mutav.finance.svg",
+   "x": {
+    "seen": true,
+    "text": "at least 4 own posts since 12 Nov, last 25 Nov",
+    "src": "@mutavfinance, own posts, Scrape Creators and Elfa, read 26 Nov 2026"
+   },
+   "code": {
+    "seen": true,
+    "text": "5 commits since 12 Nov, last push 18 Nov",
+    "src": "GitHub public API, 1 repo, main branch, read 26 Nov 2026"
+   },
+   "website": {
+    "seen": true,
+    "text": "landing page read 26 Nov",
+    "src": "landing page reader, read 26 Nov 2026"
+   }
+  },
+  {
+   "team": "Nora",
+   "domain": "nora.finance",
+   "x_handle": "norafinancexyz",
+   "logo": "nora.finance.svg",
+   "x": {
+    "seen": true,
+    "text": "at least 5 own posts since 12 Nov, last 25 Nov",
+    "src": "@norafinancexyz, own posts, Scrape Creators and Elfa, read 26 Nov 2026"
+   },
+   "code": {
+    "seen": false,
+    "text": "not seen: no code link published",
+    "src": "the event's project list"
+   },
+   "website": {
+    "seen": true,
+    "text": "landing page read 26 Nov",
+    "src": "landing page reader, read 26 Nov 2026"
+   }
+  },
+  {
+   "team": "Pollar",
+   "domain": "pollar.xyz",
+   "x_handle": "pollar_xyz",
+   "logo": "pollar.xyz.png",
+   "x": {
+    "seen": true,
+    "text": "at least 4 own posts since 12 Nov, last 24 Nov",
+    "src": "@pollar_xyz, own posts, Scrape Creators and Elfa, read 26 Nov 2026"
+   },
+   "code": {
+    "seen": true,
+    "text": "pushed 24 Nov, no commit on the main branch",
+    "src": "GitHub public API, 1 repo, main branch, read 26 Nov 2026"
+   },
+   "website": {
+    "seen": true,
+    "text": "landing page read 26 Nov",
+    "src": "landing page reader, read 26 Nov 2026"
+   }
+  },
+  {
+   "team": "Proof of Exploit",
+   "domain": "proofofexploit.com",
+   "x_handle": "ProofOfExploit",
+   "logo": "proofofexploit.com.png",
+   "x": {
+    "seen": true,
+    "text": "at least 4 own posts since 12 Nov, last 26 Nov",
+    "src": "@ProofOfExploit, own posts, Scrape Creators and Elfa, read 26 Nov 2026"
+   },
+   "code": {
+    "seen": false,
+    "text": "not seen: no code link published",
+    "src": "the event's project list"
+   },
+   "website": {
+    "seen": true,
+    "text": "landing page read 26 Nov",
+    "src": "landing page reader, read 26 Nov 2026"
+   }
+  },
+  {
+   "team": "TenonFi",
+   "domain": "tenonfi.xyz",
+   "x_handle": "tenonfi",
+   "logo": "",
+   "x": {
+    "seen": false,
+    "text": "not seen since 12 Nov: neither source returned an own post; last own post seen 30 Oct",
+    "src": "@tenonfi, own posts, Scrape Creators and Elfa, read 26 Nov 2026"
+   },
+   "code": {
+    "seen": false,
+    "text": "not seen since 12 Nov: last push 30 Oct",
+    "src": "GitHub public API, 1 repo, main branch, read 26 Nov 2026"
+   },
+   "website": {
+    "seen": false,
+    "text": "not seen: the reader returned no text for this page",
+    "src": "landing page reader, read 26 Nov 2026"
+   }
+  },
+  {
+   "team": "The Lynk App",
+   "domain": "lynkapp.xyz",
+   "x_handle": "thelynkapp",
+   "logo": "",
+   "x": {
+    "seen": true,
+    "text": "at least 19 own posts since 12 Nov, last 26 Nov",
+    "src": "@thelynkapp, own posts, Scrape Creators and Elfa, read 26 Nov 2026"
+   },
+   "code": {
+    "seen": false,
+    "text": "not seen: no code link published",
+    "src": "the event's project list"
+   },
+   "website": {
+    "seen": true,
+    "text": "landing page read 26 Nov",
+    "src": "landing page reader, read 26 Nov 2026"
+   }
+  },
+  {
+   "team": "Weavr",
+   "domain": "weavr.sh",
+   "x_handle": "weavr_ai",
+   "logo": "",
+   "x": {
+    "seen": true,
+    "text": "at least 4 own posts since 12 Nov, last 26 Nov",
+    "src": "@weavr_ai, own posts, Scrape Creators and Elfa, read 26 Nov 2026"
+   },
+   "code": {
+    "seen": true,
+    "text": "4 commits since 12 Nov, last push 23 Nov",
+    "src": "GitHub public API, 1 repo, main branch, read 26 Nov 2026"
+   },
+   "website": {
+    "seen": true,
+    "text": "landing page read 26 Nov",
+    "src": "landing page reader, read 26 Nov 2026"
+   }
+  }
+ ]
+}

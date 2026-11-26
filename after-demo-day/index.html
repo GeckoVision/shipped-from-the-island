@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Still shipping · IslandDAO v5 after Demo Day</title>
+<meta name="description" content="What 18 IslandDAO v5 teams made visible in public after Demo Day, 12 Nov 2026, with a source and a read date on every value, and how Gecko built the dataset.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+/* Same layout as the Shipped from the Island page: figures, the teams by name, then how it is made. */
+:root {
+  --bg: #f1f5f2; --panel: #ffffff; --ink: #10302c; --muted: #52706b; --line: #cddcd6;
+  --sea: #0b6f5e; --sea-soft: #cfe8df; --sand: #c98a2b; --sand-soft: #f5e6cc; --new: #e0a13a;
+  --display: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  --body: "Source Sans 3", "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0d201e; --panel: #13302c; --ink: #e5f1ee; --muted: #9dbab4; --line: #2a4843;
+    --sea: #5fd0b8; --sea-soft: #1d4741; --sand: #f0b55c; --sand-soft: #4a3518; --new: #f0b55c; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.55 var(--body); }
+main { max-width: 1060px; margin: 0 auto; display: grid; gap: 64px;
+  padding-block: 48px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.4rem, 7vw, 4.6rem); line-height: 1; font-weight: 800; }
+h2 { font-size: clamp(1.5rem, 3.4vw, 2.1rem); line-height: 1.1; font-weight: 800; }
+h3 { font-size: 1.15rem; font-weight: 600; overflow-wrap: anywhere; }
+p { margin: 0; }
+a { color: var(--sea); }
+section, header { display: grid; gap: 18px; min-width: 0; }
+.eyebrow { font: 500 0.78rem/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--sea); }
+.lede { font-size: 1.22rem; max-width: 60ch; color: var(--muted); }
+.note { color: var(--muted); max-width: 66ch; }
+.src { font: 400 0.76rem/1.45 var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+.back { font: 400 0.85rem var(--mono); }
+.figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 20px; border-top: 2px solid var(--ink); padding-top: 18px; }
+.figures div { display: grid; gap: 2px; }
+.figures b { font: 500 2.3rem/1.05 var(--mono); color: var(--sea); font-variant-numeric: tabular-nums; }
+.figures span { color: var(--muted); font-size: 0.95rem; }
+.ledger { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.proj { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.proj > * { min-width: 0; }
+.logo { width: 36px; height: 36px; object-fit: contain; background: #fff; border-radius: 8px; border: 1px solid var(--line); padding: 3px; box-sizing: border-box; flex: none; }
+.phead { display: flex; gap: 10px; align-items: center; margin-bottom: 4px; }
+.proj .dom { font: 400 0.8rem var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+.items { display: grid; gap: 12px; }
+.item { display: grid; gap: 4px; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font: 400 0.78rem var(--mono); color: var(--muted); }
+.chip { padding: 2px 7px; border-radius: 3px; background: var(--sea-soft); color: var(--sea); font-weight: 500; }
+.chip.k { background: var(--sand-soft); color: var(--sand); }
+.claim { overflow-wrap: anywhere; }
+.claim.off { color: var(--muted); }
+.chain { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px; align-items: center; background: var(--panel); border: 1px solid var(--line); padding: 18px; }
+.big { font: 800 clamp(3rem, 9vw, 5rem)/0.9 var(--display); color: var(--sand); }
+.flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.flow div { background: var(--panel); border: 1px solid var(--line); padding: 12px; display: grid; gap: 4px; font-size: 0.93rem; align-content: start; }
+.flow b { font-family: var(--display); font-size: 1rem; }
+.flow q { font-style: italic; }
+ul.rules { margin: 0; padding-left: 18px; display: grid; gap: 6px; max-width: 72ch; }
+.cta { background: var(--panel); border: 1px solid var(--line); padding: 18px; display: grid; gap: 8px; }
+footer { color: var(--muted); font-size: 0.9rem; display: grid; gap: 6px; max-width: 72ch; }
+@media (max-width: 720px) {
+  .proj { grid-template-columns: 1fr; gap: 8px; }
+  .chain { grid-template-columns: 1fr; gap: 10px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <a class="back" href="../">← Shipped from the Island</a>
+    <span class="eyebrow" id="eyebrow">IslandDAO v5 · after Demo Day · read 26 Nov 2026</span>
+    <h1>Still shipping</h1>
+    <p class="lede">What 18 teams from IslandDAO v5's project list made visible in public after Demo Day on 12 Nov: their own posts on X, public code and their websites. Every value names its source and the day it was read.</p>
+    <div class="figures" id="figures"></div>
+    <p class="src" id="asof"></p>
+  </header>
+
+  <section>
+    <span class="eyebrow">The teams after Demo Day</span>
+    <h2 id="teams-title">What the teams showed since 12 Nov</h2>
+    <p class="note">After Demo Day, not because of it. Listed A to Z, not ranked. Counts are lower bounds: each source misses some posts, and reposts, replies and notes are not counted. "Not seen" says why; a team can be busy where these sources cannot see.</p>
+    <div class="ledger" id="ledger"></div>
+    <div class="chain">
+      <div class="big" id="chain-n">–</div>
+      <div style="display:grid;gap:8px">
+        <h3>On-chain, as one number for all teams</h3>
+        <p class="note" id="chain-text"></p>
+        <p class="src" id="chain-src"></p>
+      </div>
+    </div>
+    <div class="cta">
+      <h3>Not on the list, or something is wrong?</h3>
+      <p>Open an issue with your project, what is missing or wrong, and a public link. We correct it after checking the link.</p>
+      <p><a href="https://github.com/GeckoVision/shipped-from-the-island/issues/new?title=After%20Demo%20Day%3A%20&amp;body=Project%3A%0AWhat%20is%20missing%20or%20wrong%3A%0APublic%20link%3A">Open an issue</a></p>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">What is behind this page</span>
+    <h2>One question in plain words, one dataset with a source on every value</h2>
+    <p class="note">You ask a question in plain words. Gecko routes it to the right public web and blockchain sources, and returns a dataset with a source and a date on every value, that you can read in your own agent.</p>
+    <div class="flow">
+      <div><b>The question</b><q>Which of these 18 teams are still shipping, from their website, X, code and on-chain activity?</q></div>
+      <div><b>The input</b>The event's own project list: each team's website, X account, code link and team wallets.</div>
+      <div><b>The sources</b>A website reader, two X sources, GitHub, and the on-chain activity of the team wallets.</div>
+      <div><b>The dataset</b><span id="ds-text">v5-monday-note, 18 teams, version 1: 127 values filled, 17 with no data, each with its source.</span></div>
+      <div><b>The agent</b>Grok read this dataset through a read-only key and answered: which teams, which sources, and why two profiles are missing.</div>
+      <div><b>The price</b>Shown before any run. Nothing is charged until you confirm, and a run that delivered nothing costs nothing: its charge comes back as credit.</div>
+    </div>
+    <p class="note">For this page, the X counts, the code activity and the on-chain read were joined to the dataset with the same rules. The second X source and GitHub ran as scripts; they are not yet sources inside Gecko.</p>
+    <ul class="rules">
+      <li>Project level only. No wallet addresses, no names of people, no group under 5.</li>
+      <li>No on-chain value per team: some teams are one person, so a team's figure would describe a person.</li>
+      <li>Everything is counted on or after Demo Day, 12 Nov 2026. It shows what happened after the event, not what the event caused.</li>
+      <li>X counts take the larger of two sources, own posts and quotes only. Commits are counted on the main branch; "at least" means a count was cut at a limit.</li>
+      <li>Code links are not repeated here, because some sit under a personal account.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>Built by <a href="https://geckovision.tech">Gecko</a>. Teams come from IslandDAO v5's public project list. Earlier: <a href="../">Shipped from the Island</a>, what v5 produced during the event.</p>
+    <p>Data and method: <a href="https://github.com/GeckoVision/shipped-from-the-island">github.com/GeckoVision/shipped-from-the-island</a></p>
+  </footer>
+</main>
+<script>
+(async function () {
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  let site = window.__SITE__;
+  if (!site) {
+    try { site = await (await fetch("data/site.json", { cache: "no-store" })).json(); }
+    catch (err) { document.getElementById("asof").textContent = "The data file did not load. Open after-demo-day/data/site.json in the repository."; return; }
+  }
+  const f = site.figures, oc = site.onchain, ds = site.dataset;
+  const figs = [[site.teams, "teams from the event's list"], [f.x_seen, "with an own post on X since 12 Nov"],
+    [f.code_seen, `with public code pushed since 12 Nov (${f.code_links} published a code link)`], [f.website_read, "landing pages read on 26 Nov"]];
+  const fig = document.getElementById("figures");
+  figs.forEach(([v, t]) => { const d = el("div"); d.append(el("b", null, String(v)), el("span", null, t)); fig.append(d); });
+  document.getElementById("asof").textContent = `Read ${site.read}, counting from ${site.since}. X: Scrape Creators and Elfa. Code: GitHub public API. Websites: Gecko's landing page reader. Page built ${site.built_at.replace("T", " ").replace("Z", " UTC")}.`;
+  document.getElementById("ds-text").textContent = `${ds.name}, ${ds.subjects} teams, version ${ds.version}: ${ds.filled} values filled, ${ds.no_data} with no data, each with its source.`;
+  document.getElementById("teams-title").textContent = `What ${site.teams} teams showed since 12 Nov`;
+
+  const share = oc.share_with_tx_pct;
+  document.getElementById("chain-n").textContent = share != null ? `~${share}%` : String(oc.teams_with_tx);
+  document.getElementById("chain-text").textContent = share != null ? `Of the teams whose listed wallets were read, about ${share}% show at least one stablecoin transaction between 12 and 25 Nov. Teams only, never a team on its own.` : "Too few teams were read to show a share.";
+  document.getElementById("chain-src").textContent = `Source: ${oc.src}. Teams only, no amounts, no per-team value.`;
+
+  const LABEL = { x: "X", code: "code", website: "website" };
+  const box = document.getElementById("ledger");
+  site.rows.forEach((r) => {
+    const card = el("div", "proj"); const head = el("div"); const ph = el("div", "phead");
+    if (r.logo) { const img = el("img", "logo"); img.src = "../assets/logos/" + r.logo; img.alt = ""; img.loading = "lazy"; img.width = 36; img.height = 36; ph.append(img); }
+    ph.append(el("h3", null, r.team)); head.append(ph, el("div", "dom", r.domain));
+    if (r.x_handle) { const xa = el("a", "dom", "@" + r.x_handle); xa.href = "https://x.com/" + encodeURIComponent(r.x_handle); xa.rel = "noopener nofollow"; xa.target = "_blank"; head.append(xa); }
+    const items = el("div", "items");
+    ["x", "code", "website"].forEach((k) => {
+      const c = r[k]; const it = el("div", "item"); const meta = el("div", "meta");
+      meta.append(el("span", c.seen ? "chip" : "chip k", LABEL[k]));
+      if (c.src) meta.append(el("span", null, c.src));
+      it.append(meta, el("p", c.seen ? "claim" : "claim off", c.text)); items.append(it);
+    });
+    card.append(head, items); box.append(card);
+  });
+})();
+</script>
+</body>
+</html>
