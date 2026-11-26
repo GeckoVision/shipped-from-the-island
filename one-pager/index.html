@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gecko · Know which teams kept building</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Design System v3, dark mode */
+  :root{
+    --canvas:#121212; --surface:#1a1a1a; --raised:#222222; --inverse:#fafafa;
+    --line-subtle:#2a2a2a; --line:#383838; --line-strong:#525252;
+    --text:#fafafa; --text-2:#cccccc; --muted:#8a8a8a;
+    --blue:#0062ff; --blue-text:#3792ff; --blue-line:#167cff; --blue-subtle:#00183e;
+    --g400:#6e6e6e; --g600:#8a8a8a; --g300:#525252;
+    --sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --m:20px;
+  }
+  @media (min-width:768px){ :root{ --m:48px; } }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{color-scheme:dark;font-family:var(--sans);color:var(--text);background:var(--canvas);line-height:1.5;font-size:16px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:880px;margin:0 auto;padding:0 var(--m)}
+  .label{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+  section{padding:48px 0}
+  @media (min-width:768px){ section{padding:64px 0} }
+  h2{font-size:clamp(1.5rem,1.1rem + 1.6vw,2.25rem);line-height:1.12;letter-spacing:-.025em;font-weight:600;text-wrap:balance;margin-top:10px}
+  p.lead{color:var(--text-2);margin-top:12px;max-width:60ch}
+
+  /* header */
+  header{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:600;font-size:18px;letter-spacing:-.02em}
+  .brand svg{width:24px;height:24px}
+
+  /* hero */
+  .hero{padding:48px 0 48px}
+  .hero h1{font-size:clamp(2.6rem,1.6rem + 4.6vw,4.75rem);line-height:1.02;letter-spacing:-.045em;font-weight:600;text-wrap:balance}
+  .hero p{font-size:clamp(1.05rem,1rem + .3vw,1.25rem);color:var(--text-2);margin-top:20px;max-width:34em;text-wrap:pretty}
+
+  /* the join diagram */
+  .join{margin-top:44px}
+  .sources{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .src{border:1px solid var(--line);border-radius:10px;padding:14px 12px;background:var(--surface);text-align:center}
+  .src svg{width:22px;height:22px;display:block;margin:0 auto 8px;color:var(--text)}
+  .src b{display:block;font-weight:600;font-size:14px;letter-spacing:-.01em}
+  .src span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+  .drops{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;height:36px}
+  .drops i{display:block;width:1.5px;height:100%;margin:0 auto;background:linear-gradient(var(--line-strong),var(--blue-line));position:relative}
+  .drops i::after{content:"";position:absolute;left:50%;bottom:-3px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--blue-line)}
+  .row-card{border:1px solid var(--blue-line);border-radius:12px;background:var(--surface);box-shadow:0 12px 32px -16px rgba(22,124,255,.35);overflow:hidden}
+  .rc-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+  .rc-head .team{font-weight:600;font-size:16px}
+  .cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .rc{padding:16px;position:relative;min-width:0}
+  .rc + .rc::before{content:"";position:absolute;left:-5.5px;top:14px;bottom:14px;width:1px;background:var(--line)}
+  .rc b{display:block;font-size:clamp(15px,13px + .6vw,19px);font-weight:600;letter-spacing:-.015em;line-height:1.2}
+  .rc small{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+  .rc .lineage{white-space:normal;margin-top:12px;font-size:11.5px;line-height:1.45}
+  .lineage{font-family:var(--mono);font-size:12px;color:var(--blue-text);margin-top:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* status marks */
+  .mk{display:inline-block;width:14px;height:14px;border-radius:50%;flex:none;vertical-align:-2px}
+  .mk.yes{background:var(--text)}
+  .mk.no{border:1.5px solid var(--g400)}
+  .mk.unk{border:1.5px dashed var(--g400);position:relative}
+  .mk.unk::after{content:"?";position:absolute;inset:0;display:grid;place-items:center;font:600 9px/1 var(--mono);color:var(--g600)}
+
+  /* one bar, split */
+  .bar{display:grid;grid-template-columns:repeat(18,1fr);gap:3px;margin-top:40px}
+  .bar i{height:44px;border-radius:3px;display:block}
+  .c1{background:var(--text)}
+  .c2{background:var(--g600)}
+  .c3{background:repeating-linear-gradient(135deg,var(--g600) 0 3px,#262626 3px 6px)}
+  .c4{background:var(--g300)}
+  .c5{background:var(--canvas);box-shadow:inset 0 0 0 1.5px var(--text)}
+  .c6{background:var(--canvas);border:1.5px dashed var(--g600)}
+  .legend{display:grid;grid-template-columns:1fr;gap:0;margin-top:8px}
+  .big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+  .stat{border-top:1px solid var(--line-strong);padding-top:14px;min-width:0}
+  .stat .num{display:block;font-size:clamp(3.5rem,2.2rem + 5.5vw,7rem);font-weight:600;letter-spacing:-.05em;line-height:.95}
+  .stat:not(:first-child) .num{color:var(--muted)}
+  .stat b{display:flex;align-items:center;gap:8px;font-size:clamp(14px,13px + .4vw,17px);font-weight:600;margin-top:12px}
+  .stat b .sw{width:12px;height:12px;border-radius:3px;flex:none}
+  .stat small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+  @media (min-width:640px){ .legend{grid-template-columns:1fr 1fr;column-gap:40px} }
+  .lg{display:grid;grid-template-columns:14px 44px 1fr;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line-subtle)}
+  .lg .sw{width:14px;height:14px;border-radius:3px;align-self:center}
+  .lg .n{font-size:28px;font-weight:600;letter-spacing:-.03em;line-height:1}
+  .lg b{font-weight:600;font-size:15px}
+  .lg small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+
+  /* sample rows */
+  .tbl{margin-top:28px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .tr{display:grid;grid-template-columns:minmax(64px,1fr) repeat(3,minmax(0,1.3fr));align-items:center;padding:14px 16px;gap:10px;border-top:1px solid var(--line-subtle)}
+  .tr.head{background:var(--surface);border-top:0;padding-top:10px;padding-bottom:10px}
+  .tr .team{font-weight:600;font-size:15px}
+  .cell{display:flex;align-items:center;gap:8px;font-size:14px;min-width:0}
+  .cell em{font-style:normal;color:var(--muted);font-size:12.5px;line-height:1.25}
+  .tr .lineage{grid-column:1/-1;margin-top:-2px;font-size:11.5px}
+  .tbl-cap{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:13px;color:var(--muted);align-items:center}
+  .tbl-cap span{display:inline-flex;align-items:center;gap:7px}
+
+  /* how you'd use it */
+  .use{display:grid;grid-template-columns:1fr;gap:32px;margin-top:32px;align-items:start}
+  @media (min-width:820px){ .use{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px} }
+  .flow{list-style:none;counter-reset:f}
+  .flow li{counter-increment:f;display:grid;grid-template-columns:36px 1fr;column-gap:12px;padding:16px 0;border-top:1px solid var(--line-subtle)}
+  .flow li:first-child{border-top:0;padding-top:4px}
+  .flow li::before{content:counter(f);grid-row:span 2;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--text);color:#121212;font:500 13px/1 var(--mono)}
+  .flow b{font-size:17px;font-weight:600;letter-spacing:-.01em}
+  .flow span{font-size:14.5px;color:var(--text-2);margin-top:4px}
+  .agent{background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;overflow:hidden}
+  .agent-bar .label{white-space:nowrap}
+  .agent-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+  .conn{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;color:var(--blue-text);border:1px solid rgba(22,124,255,.4);border-radius:999px;padding:4px 10px;white-space:nowrap}
+  .conn i{width:6px;height:6px;border-radius:50%;background:var(--blue-line)}
+  .chat{padding:18px 16px;display:flex;flex-direction:column;gap:14px}
+  .q{align-self:flex-end;max-width:85%;background:var(--raised);border:1px solid var(--line);border-radius:14px 14px 4px 14px;padding:10px 14px;font-size:14.5px}
+  .a{max-width:92%;font-size:14.5px;color:var(--text-2);line-height:1.55}
+  .a .lineage{white-space:normal;margin-top:8px;font-size:11.5px}
+  .ask{margin:0 16px 16px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px;color:var(--muted)}
+
+
+  /* close */
+  .close{background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:16px;padding:44px 28px;margin:8px 0 0;text-align:left}
+  @media (min-width:720px){ .close{padding:56px 48px} }
+  .close .close-sub{font-size:clamp(1.05rem,1rem + .3vw,1.25rem);color:var(--text-2);margin-top:14px}
+  .close h2{color:var(--text);margin:0;font-size:clamp(2rem,1.2rem + 3vw,3.5rem);line-height:1.05;letter-spacing:-.035em;max-width:16ch}
+  .close p{color:var(--muted);margin-top:12px;font-size:14px}
+  .cta{display:inline-flex;align-items:center;gap:12px;background:var(--blue);color:#fff;font-weight:500;font-size:16px;padding:14px 20px;border-radius:8px;margin-top:32px}
+  footer{padding:28px 0 48px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+  @media (max-width:520px){
+    .rc{padding:12px 10px}
+    .rc small{font-size:12px}
+    .rc .lineage{font-size:10.5px}
+    .lineage{white-space:normal}
+    .tr{grid-template-columns:56px repeat(3,minmax(0,1fr));padding:12px;gap:8px}
+    .cell{font-size:13px;gap:6px}
+    .cell em{font-size:11.5px}
+  }
+  @media print{
+    @page{size:A4;margin:0}
+    html,body{background:#121212;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .wrap{padding:12mm}
+    body{font-size:13px}
+    section{padding:28px 0}
+    .hero{padding:16px 0 28px}
+    .close{margin-top:24px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .bar i,.mk,.sw,.flow li::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      .row-card{box-shadow:none}
+    .keep{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M23.371 14.1486C22.631 14.7086 22.011 15.4585 21.161 15.8285C19.861 16.3985 18.161 15.8386 17.391 14.6086C16.621 13.3786 16.871 11.6286 17.931 10.6786C18.591 10.0886 19.471 9.79855 20.171 9.24855C21.451 8.22855 21.861 6.24855 21.101 4.76855C19.081 0.808552 13.081 3.38855 14.371 7.51855C14.631 8.33855 15.161 9.08855 15.211 9.93855C15.291 11.2686 14.171 12.3386 13.001 12.9386C12.341 13.2786 11.591 13.5386 10.851 13.4086C9.73095 13.2186 8.93095 12.2186 7.92095 11.6986C6.40095 10.9186 4.39095 11.3786 3.38095 12.7286C2.37095 14.0786 2.50095 16.1586 3.66095 17.4186C4.82095 18.6786 6.88095 18.9686 8.30095 18.0686C9.18095 17.5086 9.80095 16.5686 10.741 16.1086C12.021 15.4786 13.741 15.9685 14.551 17.1785C15.361 18.3885 15.171 20.1486 14.151 21.1386C13.491 21.7686 12.591 22.0785 11.891 22.6785C10.811 23.5985 10.361 25.1985 10.811 26.5785C11.251 27.9585 12.561 29.0186 13.991 29.1586C15.421 29.2986 16.871 28.5186 17.531 27.2486C17.931 26.4886 18.041 25.5685 17.801 24.7285C17.541 23.8085 16.891 22.9785 16.861 22.0285C16.821 20.7185 17.961 19.7286 19.081 19.0886C19.881 18.6286 20.841 18.2485 21.711 18.5785C22.401 18.8385 22.871 19.4786 23.461 19.9386C24.851 21.0286 27.021 20.9086 28.251 19.6886C29.481 18.4586 29.611 16.2786 28.531 14.8686C27.461 13.4586 25.321 13.0086 23.811 13.8686C23.661 13.9486 23.511 14.0486 23.371 14.1486Z" fill="#0062FF"/></svg>
+      gecko
+    </div>
+  </header>
+
+  <!-- 1. The line -->
+  <div class="hero">
+    <div class="label">After your event</div>
+    <h1 style="margin-top:14px">Know which teams kept building</h1>
+    <p>Every team's posts, code and on-chain activity, in one row with sources. So you can decide where support goes</p>
+
+    <!-- the join, drawn -->
+    <div class="join keep" aria-label="Three sources joined into one row per team">
+      <div class="sources">
+        <div class="src">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
+          <b>Posts on X</b><span>the team's own account</span>
+        </div>
+        <div class="src">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg>
+          <b>Public code</b><span>pushes to its repository</span>
+        </div>
+        <div class="src">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="7" height="7" rx="1.5"/><rect x="14" y="9" width="7" height="7" rx="1.5"/><path d="M10 12.5h4"/></svg>
+          <b>On-chain</b><span>the wallets it shared</span>
+        </div>
+      </div>
+      <div class="drops" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="row-card">
+        <div class="rc-head"><span class="team">Team A</span><span class="label">One row</span></div>
+        <div class="cells">
+          <div class="rc"><b>4+ posts</b><small>last on 26 Nov</small><div class="lineage">└─ X account, read 26 Nov 2026</div></div>
+          <div class="rc"><b>4 commits</b><small>last on 23 Nov</small><div class="lineage">└─ public code, read 26 Nov 2026</div></div>
+          <div class="rc"><b>Active</b><small>last on 24 Nov</small><div class="lineage">└─ team wallets, read to 25 Nov 2026</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. The proof: a real event -->
+  <section class="keep">
+    <div class="label">IslandDAO V5 · 18 teams · read 26 Nov 2026 · names changed, counts real</div>
+    <h2><span style="color:var(--muted)">We tested it at a real crypto event.</span><br>Most teams kept going</h2>
+
+    <div class="big">
+      <div class="stat"><span class="num">15</span><b>Still active</b><small>Posts, code or on-chain since the event</small></div>
+      <div class="stat"><span class="num">1</span><b><i class="sw c5"></i>Went quiet</b><small>No posts, no code, no transactions</small></div>
+      <div class="stat"><span class="num">2</span><b><i class="sw c6"></i>Not enough to say</b><small>Unknown stays unknown, never a guess</small></div>
+    </div>
+
+    <div class="bar" role="img" aria-label="18 teams: 4 kept moving on-chain, 8 active in public with little on-chain, 2 active in public with the chain not read, 1 with one on-chain sign, 1 went quiet, 2 not enough to say">
+      <i class="c1"></i><i class="c1"></i><i class="c1"></i><i class="c1"></i>
+      <i class="c2"></i><i class="c2"></i><i class="c2"></i><i class="c2"></i><i class="c2"></i><i class="c2"></i><i class="c2"></i><i class="c2"></i>
+      <i class="c3"></i><i class="c3"></i>
+      <i class="c4"></i>
+      <i class="c5"></i>
+      <i class="c6"></i><i class="c6"></i>
+    </div>
+
+    <div class="label" style="margin-top:28px">The 15, by where we saw activity</div>
+    <div class="legend">
+      <div class="lg"><i class="sw c1"></i><span class="n">4</span><div><b>Kept moving on-chain</b><small>Transactions from the team's listed wallets</small></div></div>
+      <div class="lg"><i class="sw c2"></i><span class="n">8</span><div><b>Active in public, little on-chain</b><small>Posts or code pushes; chain quiet or thin</small></div></div>
+      <div class="lg"><i class="sw c3"></i><span class="n">2</span><div><b>Active in public, chain not read</b><small>No wallet listed for the team</small></div></div>
+      <div class="lg"><i class="sw c4"></i><span class="n">1</span><div><b>One on-chain sign, nothing public</b><small>A single transaction, no posts or pushes</small></div></div>
+    </div>
+  </section>
+
+  <!-- 4. How you'd use it -->
+  <section>
+    <div class="label">How you'd use it</div>
+    <h2>Ask your agent, not fifty tabs</h2>
+    <div class="use">
+      <ol class="flow">
+        <li><b>Send your project list</b><span>Team, X handle, code link, wallet. We build your teams' data and keep it with Gecko, behind one private link</span></li>
+        <li><b>Add the link to your agent</b><span>Claude or Grok. The key reads only your teams' data and can't spend</span></li>
+        <li><b>Ask in plain words</b><span>Every answer comes back with its source</span></li>
+        <li><b>Run it again next month</b><span>You confirm the price first</span></li>
+      </ol>
+
+      <div class="agent keep" aria-label="Example conversation with an agent connected to the teams' data">
+        <div class="agent-bar"><span class="label">Your agent</span><span class="conn"><i></i>gecko · your teams · read-only</span></div>
+        <div class="chat">
+          <div class="q">Which teams should we follow up with?</div>
+          <div class="a">Team G went quiet after the event. Teams H and I are unclear, worth a check-in.
+            <div class="lineage">└─ X and code read 26 Nov 2026 · chain read to 25 Nov 2026</div></div>
+          <div class="q">How do I reach them?</div>
+          <div class="a">On X: Team G is @team_g, Team H is @team_h, Team I is @team_i.
+            <div class="lineage">└─ your project list</div></div>
+        </div>
+        <div class="ask">Ask about your teams…</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. What a row looks like -->
+  <section>
+    <div class="label">Five of the 18 rows</div>
+    <h2>Every answer shows where it came from. A blank says why</h2>
+
+    <div class="tbl keep" role="table" aria-label="Five sample rows">
+      <div class="tr head" role="row">
+        <span class="label" role="columnheader">Team</span>
+        <span class="label" role="columnheader">Posted on X</span>
+        <span class="label" role="columnheader">Pushed code</span>
+        <span class="label" role="columnheader">On-chain</span>
+      </div>
+      <div class="tr" role="row">
+        <span class="team">Team A</span>
+        <span class="cell"><i class="mk yes"></i>Yes</span>
+        <span class="cell"><i class="mk yes"></i>Yes</span>
+        <span class="cell"><i class="mk yes"></i>Yes</span>
+        <span class="lineage">└─ X and code read 26 Nov 2026 · chain read to 25 Nov 2026</span>
+      </div>
+      <div class="tr" role="row">
+        <span class="team">Team B</span>
+        <span class="cell"><i class="mk yes"></i>Yes</span>
+        <span class="cell"><i class="mk yes"></i>Yes</span>
+        <span class="cell"><i class="mk no"></i>No</span>
+        <span class="lineage">└─ X and code read 26 Nov 2026 · chain read to 25 Nov 2026</span>
+      </div>
+      <div class="tr" role="row">
+        <span class="team">Team C</span>
+        <span class="cell"><i class="mk yes"></i>Yes</span>
+        <span class="cell"><i class="mk unk"></i><em>No code link published</em></span>
+        <span class="cell"><i class="mk unk"></i><em>No wallet listed</em></span>
+        <span class="lineage">└─ X read 26 Nov 2026</span>
+      </div>
+      <div class="tr" role="row">
+        <span class="team">Team D</span>
+        <span class="cell"><i class="mk no"></i>No</span>
+        <span class="cell"><i class="mk no"></i>No</span>
+        <span class="cell"><i class="mk yes"></i>Yes</span>
+        <span class="lineage">└─ X and code read 26 Nov 2026 · chain read to 25 Nov 2026</span>
+      </div>
+      <div class="tr" role="row">
+        <span class="team">Team E</span>
+        <span class="cell"><i class="mk no"></i>No</span>
+        <span class="cell"><i class="mk unk"></i><em>No code link published</em></span>
+        <span class="cell"><i class="mk no"></i>No</span>
+        <span class="lineage">└─ X read 26 Nov 2026 · chain read to 25 Nov 2026</span>
+      </div>
+    </div>
+    <div class="tbl-cap">
+      <span><i class="mk yes"></i>Yes, since the event</span>
+      <span><i class="mk no"></i>No, read and found nothing</span>
+      <span><i class="mk unk"></i>Couldn't read, and why</span>
+    </div>
+
+  </section>
+
+  <!-- 7. One ask -->
+  <div class="close keep">
+    <h2>What else do you want to know about your teams?</h2>
+    <p class="close-sub">Posts, code and on-chain are just the start</p>
+    <div class="cta"><span>Put your event data to work</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+  </div>
+
+  <footer>
+    <span class="label">gecko · usegecko.ai</span>
+    <span class="label">Source on every answer · Wallets only when teams share them · Unknown stays unknown</span>
+  </footer>
+
+</div>
+</body>
+</html>

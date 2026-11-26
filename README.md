@@ -10,6 +10,7 @@ Built by [Gecko](https://geckovision.tech) for IslandHack V5 (build area: Paymen
 
 | Path | What it is |
 |---|---|
+| `one-pager/index.html` | One page for event organisers: what Gecko does for their teams, with IslandDAO v5 as the example (teams renamed). |
 | `index.html` | The page. Static HTML; reads `data/site.json`. |
 | `data/ledger.csv` | The milestones ledger: project, date, type, claim, public source, who said it, confidence. |
 | `data/editions.json` | V4 and V5 totals and the V4 to V5 comeback, counts only. |
